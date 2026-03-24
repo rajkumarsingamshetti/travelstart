@@ -1,12 +1,16 @@
 {
-	"servers": {
-		"playwright": {
-			"command": "npx",
-			"args": [
-				"@playwright/mcp@latest"
-			],
-			"type": "stdio"
-		}
-	},
-	"inputs": []
+  "servers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN=YOUR_TOKEN_HERE",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "type": "stdio"
+    }
+  }
 }

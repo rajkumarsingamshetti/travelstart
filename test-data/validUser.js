@@ -1,4 +1,4 @@
-module.exports = {
-  email: 'valid@example.com',
-  password: 'StrongPass123',
+export const validUser = {
+  email: "rajkumar02cpt@gmail.com",
+  password: "Capetown@02"
 };

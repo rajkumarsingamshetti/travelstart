@@ -1,28 +1,22 @@
 export const domesticCities = [
-  { city: "Johannesburg", code: "JNB" },
-  { city: "Cape Town", code: "CPT" },
-  { city: "Durban", code: "DUR" },
-  { city: "Port Elizabeth", code: "PLZ" }
+  "Johannesburg",
+  "Cape Town",
+  "Durban"
 ];
 
 export const internationalCities = [
-  { city: "London", code: "LON" },
-  { city: "Dubai", code: "DXB" },
-  { city: "Bangkok", code: "BKK" },
-  { city: "New York", code: "NYC" }
+  "Dubai",
+  "hyderabad",
+  "Bangkok"
 ];
-
-export function getRandomCity(list) {
-  return list[Math.floor(Math.random() * list.length)];
-}
 
 export function getRandomRoute(list) {
 
-  let from = getRandomCity(list);
-  let to = getRandomCity(list);
+  const from = list[Math.floor(Math.random() * list.length)];
+  let to = list[Math.floor(Math.random() * list.length)];
 
-  while (from.city === to.city) {
-    to = getRandomCity(list);
+  while (from === to) {
+    to = list[Math.floor(Math.random() * list.length)];
   }
 
   return { from, to };

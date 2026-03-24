@@ -1,8 +1,21 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
+import { invalidUser } from '../../test-data/invalidUser';
 
-// placeholder invalid login test
+test('Invalid login', async ({ page }) => {
 
-test('invalid login should show error', async ({ page }) => {
-  await page.goto('/login');
-  expect(true).toBe(true);
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+
+  await loginPage.loginWithPassword(
+    invalidUser.email,
+    invalidUser.password
+  );
+
+  // login should fail; greeting should not appear
+   await expect(loginPage.passwordError).toBeVisible();;
+  // ensure login modal is still open by checking login button is visible
+  await expect(loginPage.loginButton).toBeVisible();
+
 });

@@ -1,8 +1,26 @@
-const { test, expect } = require('@playwright/test');
+import { test } from '@playwright/test';
+import { login } from '../../utils/loginHelper';
+import { FlightSearchPage } from '../../pages/FlightSearchPage';
+import { domesticCities, getRandomRoute } from '../../utils/flightData';
 
-// placeholder domestic flight search test
+const fromdate = '20-04-2026';
+const todate = '20-05-2026';
+  test('Search domestic flight', async ({ page }) => {
 
-test('domestic flight search works', async ({ page }) => {
-  await page.goto('/flights/domestic');
-  expect(true).toBe(true);
+  await login(page);
+
+  const flightPage = new FlightSearchPage(page);
+
+  const route = getRandomRoute(domesticCities);
+
+  console.log(`Searching flight from ${route.from} to ${route.to}`);
+
+ await flightPage.searchFlight(
+    route.from,
+    route.to,
+    fromdate,
+    todate
+  );
+  //await page.pause();
 });
+

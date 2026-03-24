@@ -1,9 +1,24 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
+import { FlightSearchPage } from '../../pages/FlightSearchPage';
+import { validUser } from '../../test-data/validUser';
 
-// placeholder valid login test
+test('Valid login', async ({ page }) => {
 
-test('valid login should succeed', async ({ page }) => {
-  // TODO: implement using LoginPage and test data
-  await page.goto('/login');
-  expect(true).toBe(true);
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+
+  await loginPage.loginWithPassword(
+    validUser.email,
+    validUser.password
+  );
+
+  // confirm login success
+    await expect(loginPage.userGreeting).toBeVisible();
+
+  // then verify flight search form
+  const flightPage = new FlightSearchPage(page);
+  //await expect(flightPage.fromInput).toBeVisible();
+
 });
