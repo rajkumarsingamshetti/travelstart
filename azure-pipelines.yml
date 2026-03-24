@@ -1,0 +1,39 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+
+# Install Node.js
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Install Node.js'
+
+# Install dependencies
+- script: npm ci
+  displayName: 'Install dependencies'
+
+# Install Playwright browsers
+- script: npx playwright install --with-deps
+  displayName: 'Install Playwright browsers'
+
+# Run tests
+- script: npm run test
+  displayName: 'Run Playwright tests'
+
+# Publish test results (Azure DevOps UI)
+- task: PublishTestResults@2
+  inputs:
+    testResultsFiles: '**/results.xml'
+    testRunTitle: 'Playwright Tests'
+  condition: succeededOrFailed()
+
+# Upload HTML report
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: 'playwright-report'
+    artifactName: 'PlaywrightReport'
+  condition: succeededOrFailed()
