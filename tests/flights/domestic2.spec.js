@@ -8,7 +8,7 @@ test('Search domestic flight', async ({ page }) => {
 
   await login(page);
 
-  const flightPage = new FlightSearchPage(page);
+  //const flightPage = new FlightSearchPage(page);
 
   const route = getRandomRoute(domesticCities);
   const { departDate, returnDate } = getRandomDates();
@@ -23,5 +23,5 @@ test('Search domestic flight', async ({ page }) => {
     returnDate
   );
 
-  //await page.pause();
+  ///await page.pause();
 });
